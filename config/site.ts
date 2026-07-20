@@ -24,6 +24,16 @@ export const siteConfig = {
       "I design and build fast, accessible web experiences that help businesses grow.",
     bio: "I'm a full-stack developer focused on clean architecture, polished interfaces, and products that feel as good as they work.",
   },
+  about: {
+    title: "Thoughtful products, built with care",
+    summary:
+      "I help brands turn ideas into fast, reliable web experiences — from interface design to production-ready code.",
+    highlights: [
+      "Clean, user-focused interfaces",
+      "Full-stack development with React & Next.js",
+      "Performance and accessibility by default",
+    ],
+  },
   hero: {
     greeting: "Hi, I'm",
     ctaPrimary: "Start a Project",

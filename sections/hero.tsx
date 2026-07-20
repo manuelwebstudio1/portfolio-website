@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  ArrowDown,
   Download,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -81,25 +80,6 @@ export function HeroSection() {
           <HeroVisual />
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-        <a
-          href="#about"
-          aria-label="Scroll to about section"
-          className="flex flex-col items-center gap-2 text-slate-500 transition-colors hover:text-white"
-        >
-          <span className="text-[10px] font-medium uppercase tracking-[0.25em]">Scroll</span>
-          <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}>
-            <ArrowDown className="h-4 w-4" />
-          </motion.div>
-        </a>
-      </motion.div>
     </section>
   );
 }
