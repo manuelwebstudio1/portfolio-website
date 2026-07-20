@@ -18,7 +18,6 @@ interface NavbarProps {
 }
 
 export function Navbar({ onOpenCommand }: NavbarProps) {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -26,9 +25,6 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
   useEffect(() => {
     setMounted(true);
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
@@ -44,14 +40,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
   return (
     <>
-      <header
-        className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-          isScrolled || isMobileOpen
-            ? "glass border-b border-white/10 shadow-lg shadow-black/5"
-            : "bg-transparent"
-        )}
-      >
+      <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-dark-bg shadow-lg shadow-black/20">
         <nav className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-6 lg:px-8">
           <Link href="/" className="group flex items-center gap-2">
             <span className="font-display text-lg font-bold text-white transition-colors group-hover:text-accent">
